@@ -1,0 +1,321 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ESTILOS.CSS
+   1. Colores y tipografía    2. Cielo y título    3. La casa
+   4. Pie (contador, cupones) 5. La habitación     6. Cada sorpresa
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Colores y tipografía ─────────────────────────────────────── */
+@font-face { font-family: "Sansita Swashed"; src: url("fuentes/sansita-swashed-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fuentes/alegreya-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fuentes/alegreya-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fuentes/alegreya-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --noche:   #3f0a2a;   /* cielo, guinda profundo   */
+  --guinda:  #6b1239;   /* segunda franja del cielo */
+  --rojo:    #c2203f;   /* acento, botones          */
+  --rosa:    #ee9fb0;   /* fachada                  */
+  --papel:   #fff0ee;   /* fondo de las cartas      */
+  --luz:     #ffd98a;   /* ventana encendida        */
+  --verde:   #14605a;   /* madera de los balcones   */
+  --titulo: "Sansita Swashed", "Georgia", serif;
+  --texto:  "Alegreya Sans", "Avenir Next", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--noche); }
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--papel);
+  font: 18px/1.5 var(--texto);
+  overflow-x: hidden;
+}
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: var(--titulo); font-weight: 600; line-height: 1.05; text-wrap: balance; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.boton {
+  min-height: 48px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rojo);
+  color: #fff;
+  font-weight: 700;
+}
+.boton:active { transform: translateY(1px); }
+
+/* ── 2. Cielo y título ───────────────────────────────────────────── */
+.escena {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(var(--noche) 0 34%, #540e33 34% 58%, var(--guinda) 58%);
+}
+.cabecera {
+  position: relative;
+  z-index: 2;
+  padding: calc(26px + env(safe-area-inset-top)) 22px 0;
+  text-align: center;
+}
+.cabecera h1 { font-size: clamp(36px, 10.5vw, 60px); }
+.cabecera p { margin: 10px auto 0; max-width: 32ch; line-height: 1.35; }
+.cuenta { font-variant-numeric: tabular-nums lining-nums; font-weight: 700; color: var(--luz); white-space: nowrap; }
+
+/* ── 3. La casa ──────────────────────────────────────────────────── */
+.casa {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 6px;
+}
+.casa svg {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  max-height: max(440px, calc(100vh - 165px));
+  max-height: max(440px, calc(100svh - 165px));
+  overflow: visible;
+}
+.ventana { cursor: pointer; outline: none; }
+.ventana .vidrio { fill: #3a0b28; transition: fill .6s; }
+.ventana .numero { font: 600 21px var(--titulo); fill: #f6c3cc; text-anchor: middle; paint-order: stroke; stroke: #3a0b28; stroke-width: 9px; stroke-linejoin: round; }
+.ventana.abierta .hojas-porton { opacity: 0; }
+.ventana .dibujo { opacity: 0; transition: opacity .8s .2s; }
+.ventana .halo { opacity: 0; transition: opacity .8s; pointer-events: none; }
+
+.ventana.lista .vidrio { fill: #a52a3c; animation: latido 1.8s ease-in-out infinite alternate; }
+.ventana.lista .numero { fill: #fff; stroke: #a52a3c; animation: latido-numero 1.8s ease-in-out infinite alternate; }
+.ventana.lista .halo { opacity: .55; }
+@keyframes latido { to { fill: #d9602f; } }
+@keyframes latido-numero { to { stroke: #d9602f; } }
+
+.ventana.abierta .vidrio { fill: var(--luz); }
+.ventana.abierta .numero { opacity: 0; }
+.ventana.abierta .dibujo { opacity: 1; }
+.ventana.abierta .halo { opacity: .9; }
+
+.ventana:focus-visible .marco { stroke: var(--luz); stroke-width: 5; }
+.ventana.no { animation: no .4s; }
+@keyframes no { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-2px); } }
+
+.foco { fill: #7d2340; transition: fill .6s; }
+.foco.on { fill: var(--luz); }
+.foco.on:nth-child(3n) { fill: #ff8fa5; }
+.foco.on:nth-child(3n+1) { fill: #8fe0cf; }
+
+.aviso {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100% - 36px);
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: var(--papel);
+  color: var(--noche);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  transform: translate(-50%, 160%);
+  visibility: hidden;
+  transition: transform .3s, visibility .3s;
+}
+.aviso.ver { transform: translate(-50%, 0); visibility: visible; }
+
+/* ── 4. Pie: contador y cupones ──────────────────────────────────── */
+.pie {
+  position: relative;
+  z-index: 2;
+  padding: 40px 22px calc(46px + env(safe-area-inset-bottom));
+  background: #2c071d;
+  text-align: center;
+}
+.pie h2 { font-size: 30px; }
+.tiempo { display: flex; justify-content: center; gap: clamp(12px, 5vw, 34px); margin: 20px 0 0; padding: 0; list-style: none; }
+.tiempo b { display: block; font: 600 clamp(30px, 9vw, 46px)/1 var(--titulo); color: var(--rosa); font-variant-numeric: tabular-nums lining-nums; }
+.cupones { max-width: 560px; margin: 44px auto 0; }
+.cupones ul { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; text-align: left; }
+.sonido { margin-top: 36px; min-height: 44px; padding: 8px 18px; background: none; border: 1.5px solid #8c4a66; border-radius: 999px; }
+
+.cupon {
+  position: relative;
+  padding: 16px 22px 16px 30px;
+  background: var(--papel);
+  color: var(--noche);
+  border-radius: 6px;
+  /* muescas de boleto a los lados */
+  -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  line-height: 1.35;
+}
+.sorpresa .cupon { background: #f9cdd2; }
+.cupon b { display: block; margin-bottom: 2px; font: 600 23px/1.15 var(--titulo); color: var(--rojo); }
+
+/* ── 5. La habitación (ventana abierta a pantalla completa) ──────── */
+dialog {
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: var(--papel);
+  color: var(--noche);
+  overflow: hidden;
+}
+dialog::backdrop { background: var(--noche); }
+.cuarto {
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(72px + env(safe-area-inset-top)) 22px calc(40px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.cuarto::before, .cuarto::after { content: ""; flex: 1 0 0; }   /* centra sin cortar lo alto */
+.cuarto h2 { font-size: clamp(32px, 9vw, 46px); color: var(--rojo); }
+.cuarto h2:focus { outline: none; }
+.pista { margin-top: 8px; }
+.sorpresa { width: 100%; max-width: 440px; margin-top: 24px; }
+.mensaje { margin: 22px auto 0; max-width: 34ch; font-size: 21px; line-height: 1.4; }
+.aparece { animation: aparece .7s both; }
+@keyframes aparece { from { opacity: 0; transform: translateY(10px); } }
+
+.cerrar {
+  position: absolute;
+  z-index: 3;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 14px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #f7d3d6;
+  color: var(--noche);
+  font-weight: 700;
+}
+
+/* Contraventanas: el momento de abrir */
+.hojas { position: absolute; inset: 0; top: 0; right: 0; bottom: 0; left: 0; z-index: 4; display: flex; perspective: 1400px; pointer-events: none; }
+.hoja {
+  flex: 1;
+  background:
+    linear-gradient(90deg, #0d4641 0 4%, #0000 4% 96%, #0d4641 96%),
+    repeating-linear-gradient(#1b7068 0 18px, #14605a 18px 30px, #0b3d39 30px 34px);
+  border: 14px solid #14605a;
+}
+.hoja:first-child { transform-origin: left; animation: abre-i 1s .25s cubic-bezier(.6, 0, .25, 1) both; }
+.hoja:last-child  { transform-origin: right; animation: abre-d 1s .25s cubic-bezier(.6, 0, .25, 1) both; }
+@keyframes abre-i { to { transform: rotateY(-100deg); visibility: hidden; } }
+@keyframes abre-d { to { transform: rotateY(100deg); visibility: hidden; } }
+
+/* ── 6. Cada sorpresa ────────────────────────────────────────────── */
+/* Cartas (15, 25) */
+.carta { text-align: left; font-size: 20px; line-height: 1.5; }
+.carta p + p { margin-top: 14px; }
+.carta .firma { margin-top: 20px; font: 600 30px/1 var(--titulo); color: var(--rojo); }
+
+/* 15 · Vela */
+.torta { display: block; width: 100%; padding: 0; background: none; border: 0; }
+.torta svg { width: min(250px, 70vw); overflow: visible; }
+.llama { transform-box: fill-box; transform-origin: 50% 100%; animation: llama .5s infinite alternate ease-in-out; }
+@keyframes llama { from { transform: scale(.92, 1) rotate(-3deg); } to { transform: scale(1.04, 1.1) rotate(3deg); } }
+.soplada .llama { animation: none; opacity: 0; transition: opacity .25s; }
+.humo { opacity: 0; }
+.soplada .humo { animation: humo 1.6s ease-out; }
+@keyframes humo { 20% { opacity: .7; } to { opacity: 0; transform: translateY(-34px); } }
+
+/* 16 · Raspa */
+.raspa { position: relative; }
+.raspa .cupon { min-height: 190px; display: flex; flex-direction: column; justify-content: center; background: #f9cdd2; font-size: 19px; }
+.raspa .cupon b { font-size: 31px; margin-bottom: 8px; }
+.raspa canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 6px; touch-action: none; cursor: grab; transition: opacity .6s; }
+
+/* 17 · Memoria */
+.memoria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 330px; margin-inline: auto; }
+.ficha { aspect-ratio: 1; padding: 0; border: 0; border-radius: 12px; background: var(--verde); display: grid; place-items: center; transition: background .2s; }
+.ficha svg { width: 62%; height: 62%; visibility: hidden; }
+.ficha::before { content: ""; position: absolute; width: 22px; height: 22px; border: 3px solid #7fb9b0; transform: rotate(45deg); }
+.ficha.vista { background: #f9cdd2; }
+.ficha.vista::before { display: none; }
+.ficha.vista svg { visibility: visible; }
+.ficha.par { background: var(--luz); }
+
+/* 18 y 25 · Fotos */
+.polaroid { display: block; width: min(100%, 360px); margin: 0 auto; padding: 14px 14px 0; background: #fff; box-shadow: 0 10px 26px #6b123940; transform: rotate(-2deg); touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border: 0; }
+.polaroid .marco-foto { position: relative; background: #3a1a2c; overflow: hidden; }
+.polaroid img { display: block; width: 100%; height: auto; pointer-events: none; }
+.polaroid .velo { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #3a1a2c; }
+.polaroid .pie-foto { display: block; padding: 12px 4px 16px; font: 600 23px/1.1 var(--titulo); color: var(--noche); text-align: center; }
+
+/* 19 · Constelación */
+.cielo { display: block; width: 100%; border-radius: 18px; background: var(--noche); touch-action: manipulation; }
+.cielo .trazo { stroke: var(--rosa); stroke-width: 2.5; stroke-linecap: round; }
+.cielo .estrella { cursor: pointer; outline: none; }
+.cielo .estrella:focus-visible .punto { stroke: var(--luz); stroke-width: 4; paint-order: stroke; }
+.cielo .estrella text { font: 700 14px var(--texto); fill: #f6c3cc; text-anchor: middle; }
+.cielo .estrella .punto { fill: #f6c3cc; }
+.cielo .estrella.sig .punto { fill: var(--luz); }
+.cielo .estrella.ya .punto { fill: #fff; }
+.cielo .estrella.ya text { opacity: 0; }
+.cielo.listo .relleno { opacity: 1; }
+.cielo .relleno { opacity: 0; transition: opacity 1.4s; fill: #c2203f; }
+
+/* 20 · Razones */
+.mazo { position: relative; display: block; width: 100%; max-width: 340px; min-height: 300px; margin: 0 auto; padding: 34px 28px; border: 0; border-radius: 16px; background: var(--rojo); color: #fff; font: 600 26px/1.25 var(--titulo); box-shadow: 8px 8px 0 #f3b3bd, 16px 16px 0 #f9cdd2; }
+.mazo small { position: absolute; left: 0; right: 0; bottom: 18px; font: 500 16px var(--texto); }
+.mazo span { display: block; padding-bottom: 26px; }
+
+/* 21 · Ruleta */
+.ruleta { position: relative; width: min(100%, 340px); margin: 0 auto 24px; }
+.ruleta svg { display: block; width: 100%; }
+.ruleta .disco { transform-origin: 50% 50%; transition: transform 4s cubic-bezier(.12, .7, .1, 1); }
+.ruleta text { font: 700 11.5px var(--texto); text-anchor: middle; }
+
+/* 22 · Sobres */
+.sobres { display: grid; gap: 14px; text-align: left; }
+.sobres details { border-radius: 14px; background: #f9cdd2; }
+.sobres summary { display: flex; align-items: center; min-height: 72px; padding: 12px 20px; font: 600 25px/1.1 var(--titulo); color: var(--rojo); cursor: pointer; list-style: none; }
+.sobres summary::-webkit-details-marker { display: none; }
+.sobres summary svg { flex: none; width: 38px; margin-right: 16px; }
+.sobres p { padding: 0 20px 20px; font-size: 19px; }
+
+/* 23 · Trivia */
+.trivia { text-align: left; }
+.trivia h3 { margin: 0 0 16px; font: 600 27px/1.15 var(--titulo); }
+.opcion { display: block; width: 100%; min-height: 54px; margin-bottom: 10px; padding: 10px 20px; border: 2px solid #eeb3bc; border-radius: 14px; background: #fff; text-align: left; font-weight: 500; }
+.opcion.bien { background: var(--verde); border-color: var(--verde); color: #fff; }
+.opcion.mal { background: #f9cdd2; }
+.trivia .nota { margin: 14px 0 18px; }
+
+/* 24 · Fuegos artificiales */
+.fuegos { position: absolute; top: 0; left: 0; width: 100%; height: 100%; touch-action: manipulation; }
+dialog.noche, dialog.noche .cuarto { background: var(--noche); color: var(--papel); }
+dialog.noche .cuarto { justify-content: flex-end; pointer-events: none; position: relative; z-index: 2; background: none; }
+dialog.noche .cuarto::after { display: none; }
+dialog.noche h2 { color: var(--luz); }
+
+.confeti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+
+/* ── Pantallas anchas: título a la izquierda, casa a la derecha ──── */
+@media (min-width: 900px) and (min-height: 560px) {
+  .escena { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; height: 100vh; min-height: 640px; }
+  .cabecera { align-self: center; justify-self: end; max-width: 460px; padding: 0 40px 30vh 40px; text-align: left; }
+  .cabecera p { margin-left: 0; }
+  .casa { height: 100%; margin: 0 9vw 0 0; }
+  .casa svg { width: auto; height: min(92vh, 900px); max-height: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

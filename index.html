@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Once noches para Dagiana</title>
+  <meta name="claude:search" content="Calendario de adviento romántico en español con forma de casona limeña de noche. Cada día, del 15 al 25 de diciembre, se enciende una ventana con una sorpresa: cartas, cupones, juegos y fotos. Cielo guinda, fachada rosada y balcones verdes.">
+  <meta property="og:title" content="Once noches para Dagiana">
+  <meta property="og:description" content="Cada noche, hasta Navidad, se enciende una ventana.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3f0a2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Once noches">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icono.png">
+  <link rel="icon" type="image/png" href="icono.png">
+  <link rel="preload" href="fuentes/sansita-swashed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- La casa: app.js dibuja el SVG dentro de #casa -->
+  <main class="escena">
+    <header class="cabecera">
+      <h1>Once noches para Dagiana</h1>
+      <p id="estado" aria-live="polite"></p>
+    </header>
+    <div class="casa" id="casa"></div>
+  </main>
+
+  <section class="pie">
+    <h2>Llevamos juntos</h2>
+    <ul class="tiempo" id="tiempo"></ul>
+    <div class="cupones" id="cupones" hidden>
+      <h2>Tus cupones</h2>
+      <ul id="lista-cupones"></ul>
+    </div>
+    <button class="sonido" id="sonido" type="button"></button>
+  </section>
+
+  <!-- La habitación que se ve al abrir una ventana -->
+  <dialog id="dialogo" aria-labelledby="dlg-titulo">
+    <button class="cerrar" id="cerrar" type="button">Volver a la casa</button>
+    <div class="cuarto">
+      <h2 id="dlg-titulo" tabindex="-1"></h2>
+      <p class="pista" id="dlg-pista"></p>
+      <div class="sorpresa" id="sorpresa"></div>
+    </div>
+    <div class="hojas" id="hojas" aria-hidden="true"></div>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <!-- El orden importa: config → casa → sorpresas → app -->
+  <script src="config.js"></script>
+  <script src="casa.js"></script>
+  <script src="sorpresas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
