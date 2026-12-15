@@ -25,7 +25,7 @@ const CONFIG = {
       pista: "Pide un deseo y toca la vela",
       carta: [                                                     // ✏️
         "Mi vida:",
-        "Hoy cumplimos un año. El 15 de diciembre pasado empezamos algo que no venía con manual, y lo hemos ido aprendiendo juntos.",
+        "Hoy cumplimos un año. El pasado 15 de diciembre empezamos algo que no venía con manual, y lo hemos ido aprendiendo juntos.",
         "Gracias por este año. Por lo fácil, y sobre todo por quedarte a conversar lo difícil.",
         "Como un solo día me quedaba corto para celebrarlo, te hice once noches. Cada noche, hasta Navidad, se enciende una ventana de esta casa. Todas son tuyas."
       ]
